@@ -2,12 +2,14 @@
 
 ![The room in the late afternoon: the gray cat sitting on the rug by its yarn ball](preview.png)
 
+**Live at https://adgnvtefc.github.io/meow-meow/**
+
 A gray pixel cat who lives on the Mac Studio, in a little room. It eats, drinks, grooms, naps in the sunbeam or a cardboard box, watches birds from the windowsill, scratches the post, bats its yarn ball around, gets the zoomies, and sleeps most of the night. Nobody controls it. The page shows whoever visits what it's doing right now, and everyone sees the same thing.
 
 ## Waiting on you
 
 1. **The designs I chose on my own:** see [Design decisions to review](#design-decisions-to-review). Its table lists the extras, each easy to drop.
-2. **Publishing:** this folder isn't a git repository yet. Make a repo, push, and turn on GitHub Pages (see [Exceptions and flags](#exceptions-and-flags)). Once the address is known, `og:image` can point at `preview.png` for link previews.
+2. **Link previews:** now that the page has its address, `og:image` can point at `https://adgnvtefc.github.io/meow-meow/preview.png`. Not set yet.
 3. **catseye:** add `meowmeow` to its `sites.json` (and restart the collector), which needs a decision on monitor-hub's full home grid. And whether to log a `watched` event (see [Stats](#stats)).
 4. **monitor-hub:** restart it to start checking meowmeow: `launchctl kickstart -k gui/$(id -u)/com.monitor-hub.server`.
 
@@ -153,7 +155,7 @@ The rest of this list is the detail.
 - **Food bowl:** a little heap of kibble that shrinks as the cat eats and is refilled at 7:00 and 18:00 (the page shows it full on the hour, even if the cat is napping and won't notice for a while). An awake cat comes for the fresh food within a minute or so (a napping one sleeps on); if it isn't hungry it just has a taste. The trade-off: the morning's food is usually gone by 15:00. A slightly smaller portion (`BOWL.perMeal` 0.19 instead of 0.21, in `world.js`) would make it last until dinner, but then the cat never waits by the bowl. While waiting beside an empty bowl, most often in the hour before dinner, the cat swishes its tail and meows every few seconds.
 - **Tab icon:** the cat's head, drawn from the same sprite. **Tab title** says what the cat is doing ("Asleep on top of the cat tree · meowmeow"), kept current every few seconds even in a background tab. A hidden tab asks the Mac at most once a minute, just enough to keep the title right. **Home Screen:** on an iPhone it can be added to the Home Screen as "meowmeow" (not the changing title) with the same cat-head icon, and opens full screen without Safari's bar (checked in the simulator).
 - **Today line:** under the caption, a small tally of the cat's day so far by the Mac's date, e.g. "Today: 4 meals · 2 h 10 min asleep · 1 burst of zoomies · 12 pounces", counted by the server as acts finish and reset at midnight; a nap in progress counts toward the time asleep so far. A sleep across midnight counts only its part after; acts that finished while the Mac was asleep still count; running after the yarn ball counts as pounces, not zoomies. Hidden until there's something to say.
-- **Share link:** a title and description for link previews. `preview.png` is ready for a preview image, but `og:image` needs the page's full final address, so it isn't set yet. The phone's browser bar turns dark at night with the page.
+- **Share link:** a title and description for link previews. `preview.png` is ready for a preview image; `og:image` isn't set yet. The phone's browser bar turns dark at night with the page.
 - **Caption:** one plain line, e.g. "Napping in a sunbeam · 4 min" or "Heading for the food bowl", and a note: "A cat who lives on a Mac. It does whatever it wants."
 - **The cardboard box** in the bottom-right corner, added while working on my own: a classic cat spot, and the floor there was empty. It takes about 11% of the cat's time, mostly from naps elsewhere. Easy to remove: the `box` spot in `world.js`, its weights in `server/brain.js`, and its drawing in `room.js`.
 - **No name** for the cat yet. The captions don't need one; "the cat" appears only in the page's loading and away messages and its no-JavaScript note.
@@ -161,7 +163,7 @@ The rest of this list is the detail.
 
 ## Exceptions and flags
 
-- **Not deployed to GitHub Pages yet.** This folder isn't a git repository, and nothing has been committed or pushed. To publish: make a repo, push, and turn on Pages. The page will then call the Funnel URL above.
+- **Deployed on GitHub Pages** from the `main` branch of the public repo `meow-meow`, at https://adgnvtefc.github.io/meow-meow/. Pushing to `main` updates the page; the server on the Mac is separate and needs its own restart after server changes. The page calls the Funnel URL above.
 - **Not in catseye's `sites.json` yet**, so catseye rejects its page views with a 400 (harmless: the page works the same). Adding it means restarting the collector, and monitor-hub's home grid (3 × 2) is already full with 5 sites + Services, so a meowmeow tile needs a layout decision first.
 - **monitor-hub needs a restart** to start checking meowmeow: `launchctl kickstart -k gui/$(id -u)/com.monitor-hub.server`. The line is added to its `SERVICES`.
 - **The server's source is published by GitHub Pages** along with the page (like loveletter and portfolio). No secrets or data are in it.

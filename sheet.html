@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meowmeow sprite sheet</title>
+<!-- Every pose of the cat, enlarged, for reviewing the pixel art. Not linked from the site. -->
+<style>
+  body { font: 13px ui-monospace, Menlo, monospace; background: #efe6d8; color: #3a2f2a; margin: 16px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  figure { margin: 0; background: #e2d5c1; padding: 6px; }
+  canvas { display: block; image-rendering: pixelated; }
+  figcaption { margin-top: 4px; }
+</style>
+<div class="grid" id="grid"></div>
+<script type="module">
+  import { POSES, drawPose } from './sprites.js';
+  // ?scale=8 to zoom; ?only=sit,walk to show just the poses whose names start with those.
+  const q = new URLSearchParams(location.search);
+  const S = Number(q.get('scale') || 5), only = q.get('only')?.split(',');
+  for (const [name, pose] of Object.entries(POSES)) {
+    if (only && !only.some((o) => name.startsWith(o))) continue;
+    const w = 56, h = 32, cv = document.createElement('canvas');
+    cv.width = w; cv.height = h; cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px';
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#c8b89f'; ctx.fillRect(0, 24, w, 1);
+    drawPose((x, y, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); }, pose, 34, 24, 1);
+    const f = document.createElement('figure'), cap = document.createElement('figcaption');
+    cap.textContent = name; f.append(cv, cap); document.getElementById('grid').append(f);
+  }
+</script>

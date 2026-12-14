@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meowmeow preview picture</title>
+<!-- Draws preview.png, the still of the room used in the README (and for link previews once
+     the page has its final address), from the same drawing code. Save it over preview.png
+     after changing the art. Not linked from the site. -->
+<style>
+  body { font: 13px ui-monospace, Menlo, monospace; background: #efe6d8; color: #3a2f2a; margin: 16px; }
+  canvas { display: block; image-rendering: pixelated; margin-bottom: 8px; }
+</style>
+<canvas id="out" width="640" height="384"></canvas>
+<a id="save" download="preview.png">Save as preview.png</a>
+<script type="module">
+  import { drawRoom, drawLight, drawToy } from './room.js';
+  import { drawPose, POSES } from './sprites.js';
+
+  // Late afternoon in May: the sunbeam, the plant in flower, the cat sitting on the rug by its yarn ball.
+  const buf = document.createElement('canvas');
+  buf.width = 160; buf.height = 96;
+  const c = buf.getContext('2d');
+  const hour = 15.2, t = 23000 * 7 + 9000;
+  drawRoom(c, hour, t, { snow: { falling: false, ledge: false }, rain: 0, lights: false, month: 4, food: 0.8 });
+  drawToy(c, 96, false, t);
+  drawPose((x, y, col) => { c.fillStyle = col; c.fillRect(x, y, 1, 1); }, POSES.sit, 80, 92, 1);
+  drawLight(c, hour);
+
+  const out = document.getElementById('out').getContext('2d');
+  out.imageSmoothingEnabled = false;
+  out.drawImage(buf, 0, 0, 640, 384);
+  document.getElementById('save').href = out.canvas.toDataURL('image/png');
+</script>

@@ -1,0 +1,33 @@
+/* One screen: the room as big as fits, the caption right under it, all centred.
+   Nothing scrolls unless the screen is too small even for that. */
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  touch-action: manipulation;
+  background: #efe6d8; color: #3a2f2a;
+  font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  transition: background 2s, color 2s;
+}
+body.night { background: #1d1b2a; color: #d9d2e9; }
+
+.screen {
+  height: 100vh; height: 100dvh; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.screen > * { flex: none; }
+
+/* app.js sizes the canvas in whole pixels to fit what the text leaves free. */
+#room { display: block; image-rendering: pixelated; border-radius: 6px; }
+
+#caption { margin: 14px 0 0; min-height: 1.4em; text-align: center; }
+#today { margin: 4px 0 0; font-size: 12px; opacity: 0.8; text-align: center; max-width: 34em; }
+#today[hidden] { display: none; }
+.note { margin: 6px 0 0; font-size: 12px; opacity: 0.72; text-align: center; max-width: 34em; }
+
+/* Read by screen readers, not shown: the page's heading. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A pixel cat who lives on a Mac. It does whatever it wants.">
+  <title>meowmeow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- The Home Screen name: iOS would otherwise use the title, which says what the cat is doing. -->
+  <meta name="apple-mobile-web-app-title" content="meowmeow">
+  <!-- What a shared link shows. (preview.png is ready for og:image, which needs the page's
+       full final address, so it's added once the page is published.) -->
+  <meta property="og:title" content="meowmeow">
+  <meta property="og:description" content="A pixel cat who lives on a Mac. It does whatever it wants. Come see what it's up to.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#efe6d8">
+  <script>window.catseye=window.catseye||function(){(catseye.q=catseye.q||[]).push(arguments)}</script>
+  <script async src="https://hanmos-mac-studio.tail6c4683.ts.net/catseye/v1/catsi.js" data-site="meowmeow"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+    <h1 class="sr-only">meowmeow</h1>
+    <!-- The caption doesn't announce itself: it changes every few seconds, which a screen reader
+         would read out nonstop. It describes the picture, so it's read with it. -->
+    <canvas id="room" role="img" aria-label="A pixel-art room with a gray cat in it" aria-describedby="caption"></canvas>
+    <p id="caption">Looking for the cat…</p>
+    <p id="today" hidden></p>
+    <p class="note">A cat who lives on a Mac. It does whatever it wants.</p>
+  </main>
+  <noscript><p class="note" style="position: fixed; inset: auto 0 16px; margin: auto">The cat needs JavaScript to show up.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "meowmeow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server/server.js",
+    "site": "python3 -m http.server 4185 --bind 127.0.0.1",
+    "test": "node --test test/"
+  }
+}

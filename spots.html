@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meowmeow in every spot</title>
+<!-- Every thing the cat does, in every place the real brain makes it do it, drawn in the room:
+     for reviewing how the poses sit on the furniture. Not linked from the site.
+     ?hour=21 for the evening light, ?scale=3 to zoom. -->
+<style>
+  body { font: 13px ui-monospace, Menlo, monospace; background: #efe6d8; color: #3a2f2a; margin: 16px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  figure { margin: 0; }
+  canvas { display: block; image-rendering: pixelated; border-radius: 4px; }
+  figcaption { margin-top: 4px; }
+</style>
+<p id="about">Simulating the cat to find every place it does each thing…</p>
+<div class="grid" id="grid"></div>
+<script type="module">
+  import { ROOM, perchAt, inBed } from './world.js';
+  import { plan, wakeUp } from './server/brain.js';
+  import { POSES, drawPose } from './sprites.js';
+  import { poseAt } from './cat.js';
+  import { drawRoom, drawLight, drawFront } from './room.js';
+
+  const q = new URLSearchParams(location.search);
+  const S = Number(q.get('scale') || 2), hour = Number(q.get('hour') ?? 12);
+
+  // Run the real brain for a simulated fortnight and keep one example of each thing in each place.
+  let seed = 7;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let last = wakeUp(Date.UTC(2026, 11, 7, 8));
+  const found = new Map();
+  for (let i = 0; i < 20000; i++) {
+    for (const a of plan(last, { rng })) {
+      const where = a.spot || perchAt(a.y0) || (inBed(a.x0, a.y0) ? 'bed' : 'floor');
+      const key = `${a.kind} · ${where}`;
+      if (!found.has(key)) found.set(key, a);
+      last = a;
+    }
+  }
+
+  // Draw each a few seconds in (past any lying-down or kneading), skipping the moving kinds.
+  const keys = [...found.keys()].filter((k) => !/^(walk|run|jump) /.test(k)).sort();
+  for (const key of keys) {
+    const act = found.get(key);
+    const cv = document.createElement('canvas');
+    cv.width = ROOM.w; cv.height = ROOM.h;
+    cv.style.width = ROOM.w * S + 'px'; cv.style.height = ROOM.h * S + 'px';
+    const ctx = cv.getContext('2d');
+    const t = act.start + Math.min(4000, (act.end - act.start) * 0.6);
+    drawRoom(ctx, hour, t, { food: act.food ?? 1, snow: { falling: false, ledge: false }, lights: false });
+    const at = poseAt(act, t, null, hour);
+    const bed = inBed(at.x, at.y);
+    drawPose((x, y, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); }, at.pose, at.x, bed ? at.y - 3 : at.y, at.dir);
+    if (bed) drawFront(ctx, 'bed');
+    if (act.kind === 'eat') drawFront(ctx, 'food');
+    if (act.kind === 'drink') drawFront(ctx, 'water');
+    drawLight(ctx, hour);
+    const f = document.createElement('figure'), cap = document.createElement('figcaption');
+    cap.textContent = key;
+    f.append(cv, cap);
+    document.getElementById('grid').append(f);
+  }
+  document.getElementById('about').textContent = `${keys.length} things in their places, at ${hour}:00.`;
+</script>

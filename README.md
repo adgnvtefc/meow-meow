@@ -16,7 +16,6 @@ A gray pixel cat who lives on the Mac Studio, in a little room. It eats, drinks,
 1. **The designs I chose on my own:** see [Design decisions to review](#design-decisions-to-review). Its table lists the extras, each easy to drop.
 2. **Link previews:** now that the page has its address, `og:image` can point at `https://adgnvtefc.github.io/meow-meow/preview.png`. Not set yet.
 3. **catseye:** add `meowmeow` to its `sites.json` (and restart the collector), which needs a decision on monitor-hub's full home grid. And whether to log a `watched` event (see [Stats](#stats)).
-4. **monitor-hub:** restart it to start checking meowmeow: `launchctl kickstart -k gui/$(id -u)/com.monitor-hub.server`.
 
 ## Run
 
@@ -97,7 +96,7 @@ launchctl kickstart -k gui/$(id -u)/com.hanmo.meowmeow    # restart after editin
 launchctl bootout gui/$(id -u)/com.hanmo.meowmeow         # stop
 ```
 
-Log: `~/.meowmeow/logs/server.log`. Listed in monitor-hub's `SERVICES` as "meowmeow".
+Log: `~/.meowmeow/logs/server.log`. Watched by monitor-hub as "meowmeow" (port 8795, `/health`).
 
 ## Port and data
 
@@ -170,7 +169,6 @@ The rest of this list is the detail.
 
 - **Deployed on GitHub Pages** from the `main` branch of the public repo `meow-meow`, at https://adgnvtefc.github.io/meow-meow/. Pushing to `main` updates the page; the server on the Mac is separate and needs its own restart after server changes. The page calls the Funnel URL above.
 - **Not in catseye's `sites.json` yet**, so catseye rejects its page views with a 400 (harmless: the page works the same). Adding it means restarting the collector, and monitor-hub's home grid (3 × 2) is already full with 5 sites + Services, so a meowmeow tile needs a layout decision first.
-- **monitor-hub needs a restart** to start checking meowmeow: `launchctl kickstart -k gui/$(id -u)/com.monitor-hub.server`. The line is added to its `SERVICES`.
 - **The server's source is published by GitHub Pages** along with the page (like loveletter and portfolio). No secrets or data are in it.
 - **To check on 12 December:** on its first night (11 December) the live tally showed 173 minutes asleep by 4:53. The cat only came into being at about 1:06 a.m. (when this was built), so that's about 76% of its time, against 93–97% for a new cat started at 1:06 in 30 simulated runs. Not explained yet; the likeliest cause is that the brain it planned with was being changed throughout those hours (early versions slept much less), but that isn't proven. A simulated night with restarts every 20 minutes still tallies 97%, so restarts don't lose sleep from the count. The next night's `today.sleepMs` (from `/v1/cat`) should show about 95% asleep; if not, it's worth looking into.
 - **No backup of `state.json`.** It doesn't matter much: a lost plan just means the cat starts fresh.

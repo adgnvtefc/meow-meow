@@ -1,5 +1,9 @@
 # meowmeow
+# Non slop version:
+watch a cat
+to be desloppified
 
+# Slop Version:
 ![The room in the late afternoon: the gray cat sitting on the rug by its yarn ball](preview.png)
 
 **Live at https://adgnvtefc.github.io/meow-meow/**
